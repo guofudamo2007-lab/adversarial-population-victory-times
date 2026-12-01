@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the versioned Zenodo preprint when using this work."
+title: "Undecidability and intermediate victory times in adversarial population games"
+authors:
+  - family-names: "Zhu"
+    given-names: "Yifan"
+version: "1.0.0"
+date-released: 2026-12-01
+repository-code: "https://github.com/guofudamo2007-lab/adversarial-population-victory-times"
+type: software
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Zhu"
+      given-names: "Yifan"
+  title: "Undecidability and intermediate victory times in adversarial population games"
+  year: 2026
+  version: "1.0.0"
+  doi: "10.5281/zenodo.24717421"
+  url: "https://doi.org/10.5281/zenodo.24717421"
+  notes: "Working paper, version 1.0.0, archived on Zenodo."

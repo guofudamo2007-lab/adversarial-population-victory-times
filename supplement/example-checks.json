@@ -1,0 +1,99 @@
+{
+  "nfa": {
+    "states": 38,
+    "alphabet": 8,
+    "edges": 310,
+    "ready": 15,
+    "ordered_pairs": 21,
+    "accepting_ready_indices": [
+      8
+    ]
+  },
+  "all_words": {
+    "actual_dimension": 15,
+    "reference_dimension": 18,
+    "joint_reachable_rank": 15,
+    "vectors_examined": 76,
+    "basis_words": [
+      "",
+      "a",
+      "B",
+      "Ba",
+      "Bz",
+      "BC",
+      "BE",
+      "Baa",
+      "Baz",
+      "BCa",
+      "BCC",
+      "BEB",
+      "Baaa",
+      "BCCa",
+      "BEBa"
+    ]
+  },
+  "semantic_state_map_rows": 75,
+  "deliberate_fault_on_copy": {
+    "counterword": "BE",
+    "actual": "1",
+    "reference": "1/2"
+  },
+  "minmax": [
+    {
+      "N": 1,
+      "time": 5,
+      "positions_checked": 35,
+      "actions_checked": 82,
+      "losing_positions": 0
+    },
+    {
+      "N": 2,
+      "time": 15,
+      "positions_checked": 134,
+      "actions_checked": 316,
+      "losing_positions": 0
+    },
+    {
+      "N": 3,
+      "time": 21,
+      "positions_checked": 434,
+      "actions_checked": 1013,
+      "losing_positions": 0
+    },
+    {
+      "N": 4,
+      "time": 37,
+      "positions_checked": 1231,
+      "actions_checked": 2836,
+      "losing_positions": 0
+    },
+    {
+      "N": 5,
+      "time": 43,
+      "positions_checked": 3135,
+      "actions_checked": 7132,
+      "losing_positions": 0
+    },
+    {
+      "N": 6,
+      "time": 59,
+      "positions_checked": 7309,
+      "actions_checked": 16438,
+      "losing_positions": 0
+    },
+    {
+      "N": 7,
+      "time": 65,
+      "positions_checked": 15836,
+      "actions_checked": 35251,
+      "losing_positions": 0
+    },
+    {
+      "N": 8,
+      "time": 87,
+      "positions_checked": 32260,
+      "actions_checked": 71155,
+      "losing_positions": 0
+    }
+  ]
+}

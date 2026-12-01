@@ -1,0 +1,575 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Undecidability and intermediate victory times in adversarial population games},
+  pdfauthor={Yifan Zhu},
+  pdfsubject={Automata theory and the complexity of population control},
+  pdfkeywords={population games, synchronization, probabilistic automata, undecidability}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PL}{\mathsf{PolyLog}}
+\newcommand{\err}{\delta}
+\newcommand{\Race}{\mathcal R}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bbad}{\perp}
+\title{Undecidability and intermediate victory times\\in adversarial population games}
+\author{Yifan Zhu}
+\date{Working paper, 1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give negative answers to both parts of Mascle's conjecture on the
+speed of victory in adversarial population games. Polylogarithmic
+victory is undecidable even under the joint promises that every finite
+population is winnable and that the time is either
+$O_A((1+\log N)^3)$ or $\Theta_A(N)$. A binary alphabet suffices.
+For every integer $j\ge2$ we
+construct a fixed, total NFA with an absorbing target and time
+$\exp(\Theta_j((\log N)^{1/j}))$. The deterministic game construction
+gives each token a choice between a successor pair and its reversal.
+After any adversarial split, the two possible public replies average to
+the prescribed probabilistic transition. Choosing a reply using the
+rejection probability of the remaining suffix turns a small error into
+a sure win. Balanced integer splits give a lower bound against adaptive
+broadcasts. Applying these bounds to finite-word probabilistic automata
+yields both results.
+\end{abstract}
+
+\section{Statements and model}\label{sec:problem}
+Let $A=(Q,\Sigma,\Delta,s,f)$ be a finite NFA with nonempty transition
+sets, one initial state and one target state. All $N\ge1$ tokens start
+at $s$. In each round Controller observes the counts and chooses one
+letter. Agents chooses one legal successor for each individual token.
+The first configuration concentrated at $f$ ends the game. Let $T_A(N)$
+be the minimum, over Controller strategies, of the worst hitting time.
+An infinite value means that the target cannot be forced. Define
+\[
+  A\in\PL \quad\Longleftrightarrow\quad
+  \exists C>0\ \exists k\in\N\ \forall N\ge1:
+                  \quad T_A(N)\le C(1+\log N)^k.
+\]
+Controller may use $N$ and all successive count vectors. We use natural
+logarithms except when a base is indicated.
+
+\begin{theorem}\label{th:und}
+It is undecidable whether $A\in\PL$. This holds even when $f$ is
+absorbing, each transition has at most two successors, and every input
+is promised to be everywhere winnable with either
+$T_A(N)=O_A((1+\log N)^3)$ or $T_A(N)=\Theta_A(N)$. The alphabet can
+be fixed to two letters.
+\end{theorem}
+
+\begin{theorem}\label{th:gap}
+For every integer $j\ge2$ there is an explicitly constructible fixed
+total NFA $A_j$, with an absorbing target and at most two successors per
+state and letter, and constants $0<c_j<C_j$ such that for every
+sufficiently large $N$,
+\[
+ \exp\!\big(c_j(\log N)^{1/j}\big)
+   \ \le\ T_{A_j}(N)\ \le\
+ \exp\!\big(C_j(\log N)^{1/j}\big).
+\]
+Every finite population is winnable in these games.
+\end{theorem}
+
+Bertrand et al.\ proved that everywhere winnability is decidable and
+that each positive instance has a polynomial time bound \cite{BDGGG}.
+Mascle asks whether the polylogarithmic property is decidable and
+whether an everywhere-winnable automaton outside $\PL$ must satisfy
+$T_A(N)=\Omega_A(N^{\epsilon_A})$ for some $\epsilon_A>0$
+\cite{Mascle}. The exponent is allowed to depend on the automaton.
+Even a family with times $\Theta_r(N^{1/r})$ for every integer $r\ge1$
+would satisfy this lower bound at each fixed $r$. For the single
+automaton in
+Theorem~\ref{th:gap}, $T_A(N)/(\log N)^k\to\infty$ for every fixed
+$k$, while $T_A(N)/N^\epsilon\to0$ for every fixed $\epsilon>0$.
+Thus even a positive-power lower bound along an unbounded subsequence
+fails in general.
+
+\section{Preserving a probabilistic average under adversarial splits}\label{sec:transfer}
+A simple probabilistic finite automaton $P$ has a finite state set $S$,
+a finite nonempty alphabet $\Gamma$, an initial state $s$, and an
+accepting subset $F$. Every stochastic row for $q,a$ is an equiprobable
+pair of successors $(u,v)$, possibly equal. Write $M_a$ for its
+row-stochastic matrix, $p_P(w)=e_s M_w{\bf1}_F$ for acceptance, and
+\[
+      \err_P(t)=\min_{w\in\Gamma^*,\,|w|\le t}(1-p_P(w)).
+\]
+At each finite horizon this minimum is attained.
+
+The population game $\Ga(P)$ uses ready states $S$ and intermediate
+states $[u,v]$ for both orderings of every successor pair appearing in
+$P$. These two kinds of state are disjoint. There is also a fresh
+absorbing target $f$ and an absorbing failure state $\bbad$. The initial
+state is $s$. For each $a\in\Gamma$ there is a broadcast $\mathsf{play}_a$.
+From ready state $q$ with row $(u,v)$, it permits the two choices
+$[u,v],[v,u]$. After this split a broadcast $0$ selects the first entry
+of every pair, and $1$ selects the second. A separate $\mathsf{test}$
+at a ready state sends it to $f$ when $q\in F$, and to $\bbad$ otherwise.
+All unspecified transitions go to $\bbad$. Both $f$ and $\bbad$ self-loop on
+every letter. Before the first test all correctly played tokens are in
+the same phase. This is an ordinary, fully observed adversarial NFA.
+
+I chose the two orders to preserve a probabilistic relation under
+every routing of the tokens.
+For a ready population $x$ and a letter $a$, let $x_0$ and $x_1$ be the
+two ready populations available after \emph{the same} adversarial split.
+Each token contributes its two original successors, one to each vector,
+in whichever order Agents selected. Thus
+\[
+                         \frac{x_0+x_1}{2}=xM_a .
+\]
+For example, take a population of three tokens at one row with
+distinct successors. If all choose $[u,v]$, the two replies send all
+three to $u$ or all three to $v$. Their average puts $3/2$ at each.
+There is just one public choice for the whole population. Weighting
+the two vectors by the probability of rejecting the remaining suffix
+tells Controller which choice to make. This gives the first implication
+below. For the second, Agents uses a particular routing rule that
+keeps the population close to the probabilistic evolution.
+
+\begin{lemma}[Transfer at a fixed horizon]\label{lem:transfer}
+Write $h=|S|$. For $t\ge0$ and $N\ge1$,
+\begin{align}
+ N\err_P(t)<1 &\quad\Longrightarrow\quad T_{\Ga(P)}(N)\le2t+1, \label{eq:up}\\
+ N\err_P(t)>ht &\quad\Longrightarrow\quad T_{\Ga(P)}(N)>2t+1. \label{eq:down}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:up} fix $w=a_1\cdots a_k$, $k\le t$, attaining the
+minimum. Put $v_k={\bf1}_{S\setminus F}$ and
+$v_{i-1}=M_{a_i}v_i$. At a ready population $x$ just before
+$\mathsf{play}_{a_i}$ the scalar potential is $xv_{i-1}$.
+Observe the intermediate counts after that broadcast. For the two
+ready populations $x_0,x_1$ available after this split,
+\[
+      \min_{b\in\{0,1\}}x_b v_i
+       \ \le\ \tfrac12(x_0v_i+x_1v_i)
+       \ =\ xM_{a_i}v_i
+       \ =\ xv_{i-1}.
+\]
+The two candidate values can be read from the intermediate
+counts even when several sources share the same ordered-pair state.
+Choose a resolution with the smaller value. Induction leaves the
+integer number of rejecting tokens at most $N(1-p_P(w))<1$. Test wins.
+
+For \eqref{eq:down}, Agents splits each ready row as evenly as
+integrality permits between its two orientations. On an equal-successor
+row there is only one distinct choice. Given either resolution
+broadcast, if $x'$ is the next count vector then
+$\|x'-xM_a\|_1\le h$: each odd row contributes at most two absolute
+errors of $1/2$, and an even row contributes zero. Multiplication on
+the right by a row-stochastic matrix contracts the $\ell^1$ norm of
+signed row vectors. For the actual sequence $w$ of $i$ simulated
+letters it follows by induction that
+\[
+                     \|x-N e_s M_w\|_1\le hi.
+\]
+This inequality holds along each history, including when the next
+letter and resolution depend on every previous count. A test after any
+$i\le t$ simulated letters leaves at least
+$N(1-p_P(w))-hi\ge N\err_P(t)-ht>0$ rejecting tokens, which enter
+permanent failure. An ill-timed broadcast also creates permanent
+failure, and no other broadcast can reach $f$. This proves the claim.
+\end{proof}
+
+There is a separate exact check of the probabilistic quantity being
+transferred. Consider a distribution over causal one-token strategies in
+$\Ga(P)$ and maximise, over these distributions, the minimum probability
+of being outside $f$ at any fixed broadcast prefix of length at most
+$2t+1$. This value is exactly $\err_P(t)$. For the lower bound choose
+each orientation fairly and privately. On every fixed legal prefix the
+ready-state marginal is exactly $e_s M_w$, for \emph{any} fixed sequence
+of resolution broadcasts. At a test the mass left outside $f$ is at least
+$\err_P(t)$ and is permanent; before a test the mass is one. For the
+upper bound take a minimising word, follow its simulated letters, choose
+the public resolutions by independent fair bits, and test. Against any
+causal orientation rule the conditional row averages are the matrices
+$M_a$. The mean mass outside $f$ is $\err_P(t)$, so some fixed
+resolution string attains at most that value for the given distribution.
+This identity uses randomness only as a proof device.
+
+In particular, the time lower bound has a second proof up to a
+machine-dependent constant. Pre-sample independent fair orientations
+for each of $N$ tokens at every relevant input prefix. For any fixed
+sequence of $i\le t$ pairs of broadcasts followed by a test, the chance
+of all $N$ being accepted is at most $\exp(-N\err_P(t))$. There are
+at most $\sum_{i=0}^{t}(2|\Gamma|)^i$ such sequences. When their union
+bound is less than one, some fixed set of token policies defeats every
+test within the horizon, including tests selected from observed counts.
+
+\section{A finite amplification operation}\label{sec:amplify}
+For a simple $P$ construct a simple PFA $\Race(P)$. Add fresh symbols
+$B,C,E$ to the payload alphabet $\Gamma$. A complete input is a
+concatenation of trials
+\[
+             B\,w_1 C\,w_2 C\,\cdots\,w_m C\, E,
+          \qquad m\ge0,\quad w_i\in\Gamma^* .
+\]
+Boundaries are unique, and the empty list of trials is permitted.
+Reject all inputs outside this regular format by a deterministic
+synchronous syntax check. Each application of $\Race$ uses fresh
+delimiters, so the previous delimiters can be read as ordinary payload.
+
+At the start of a trial any unresolved mass splits equally into a good
+and a bad branch. The good branch runs $P$ afresh on each $w_i$ and
+remains active only if each test is accepting. At $C$ an active good
+state is therefore reset to $s$ or made inactive according to membership
+in $F$. The bad branch ignores the payload and remains active with
+probability $1/2$ at each $C$, otherwise becoming inactive for the
+rest of this trial. At $E$, active good mass is permanently accepted,
+active bad mass permanently rejected, and inactive mass becomes
+unresolved for the next trial. Remaining unresolved mass at the end
+of the whole word is rejecting. Permanent acceptance refers to valid
+continuations; the syntax check is required even after a success.
+This description is a finite transition table using only deterministic
+or fair two-successor rows.
+
+Conditionally on entering a trial unresolved, the respective probabilities
+of permanent success and permanent rejection are
+\[
+          g=\tfrac12\prod_{i=1}^{m}p_P(w_i),\qquad b=2^{-m-1}.
+                                                        \tag{3}\label{eq:hazards}
+\]
+For $H$ identical trials the total rejection (including unresolved mass)
+is at most
+\[
+              \frac{b}{g+b}+(1-g-b)^H
+                       \ \le\ \frac{b}{g+b}+\exp(-Hg).
+                                                        \tag{4}\label{eq:repeat}
+\]
+For heterogeneous trials the actual successes and permanent rejections
+from trial $i$ are $U_i g_i$ and $U_i b_i$, where
+$U_i=\prod_{\nu<i}(1-g_\nu-b_\nu)$. This common factor is important
+when bounding the optimum over arbitrary words.
+
+\begin{lemma}\label{lem:race}
+The following properties hold.
+\begin{enumerate}
+\item If $p_P(w)\le1/2$ for every word, then $p_{\Race(P)}(v)\le1/2$
+for every word $v$.
+\item If some word has acceptance greater than $1/2$, then
+$\err_{\Race(P)}(t)=O_P((t+1)^{-\alpha})$ for some $\alpha>0$.
+\item If $\err_P(t)=O((t+1)^{-\alpha})$ for some $\alpha>0$, then for
+each sufficiently large integer $k$ there is a word of length
+$O_P(k^{2+1/\alpha})$ in $\Race(P)$ with rejection at most $e^{-c k}$
+for an absolute $c>0$. In particular
+$\err_{\Race(P)}(t)\le\exp(-c_P t^{\beta})$ eventually for some
+$c_P,\beta>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion each trial has $g\le b$, so summing the actual
+absorbed masses proves the bound. Invalid inputs have zero acceptance.
+For the second fix $w$ with $p=p_P(w)>1/2$. Use $m$ copies of $w$ per
+trial and $H=4^m$ trials. Then
+\[
+    \frac bg=(2p)^{-m},\qquad Hg=(4p)^m/2\ge 2^{m-1}.
+\]
+The length is $4^m(2+m(|w|+1))\le e^{C_P m}$ for a fixed $C_P>0$.
+Equation~\eqref{eq:repeat} gives error at most $e^{-c_P' m}$ for all
+large $m$. For a given large horizon $t$, take
+$m=\lfloor(\log t)/C_P\rfloor$. This yields an inverse power for all
+large horizons.
+
+For the third assertion choose a word of length $O_P(k^{1/\alpha})$
+with rejection at most $1/(4k)$. Run $k$ copies in a trial. Then
+$g\ge(1-1/(4k))^k/2\ge3/8$ by Bernoulli's inequality, and
+$b=2^{-k-1}$. Repeat the trial $k$ times. Equation~\eqref{eq:repeat}
+gives error at most $(4/3)2^{-k}+\exp(-3k/8)$, at the advertised
+length. Rounding $k$ down as a constant multiple of
+$t^{1/(2+1/\alpha)}$ gives the last statement.
+\end{proof}
+
+\section{Undecidability under a cubic-logarithmic versus linear promise}
+We use the classical undecidability of strict cutpoint nonemptiness for
+simple PFAs on finite words: given $P$, it is undecidable whether
+$p_P(w)>1/2$ for some finite word $w$ \cite{GO,Fij}. The initial state
+is a single state. The strict inequality and the unrestricted word
+length are both part of this source problem. The one-level amplification
+idea has precedents in value-one and two-tier value-one reductions
+\cite{GO,Fij}; the rate estimates in Lemma~\ref{lem:race} and their
+composition are needed here.
+
+One can also check the simple-row restriction directly starting from
+the rational-row version of strict cutpoint nonemptiness. Clear the
+denominators of all rows with one common $D$, and choose $2^\ell\ge D$.
+For each simulated letter use a fixed block of fair tosses to draw an
+integer in $[0,2^\ell-1]$. The first $D$ outcomes are allocated to
+successors in their prescribed proportions. On the other outcomes retire
+the simulation to a fair mixture of absorbing acceptance and rejection,
+using one extra padded toss. A deterministic syntax check admits only
+complete blocks, and can reject malformed input on every branch. Thus
+on a valid encoding of $w$ the acceptance is
+$1/2+(D/2^\ell)^{|w|}(p_P(w)-1/2)$, which preserves the strict test.
+Each finite choice tree and the syntax check have an effective simple
+implementation.
+
+\begin{proof}[Proof of Theorem~\ref{th:und}]
+Build $P'=\Race^3(P)$ by three successive applications with fresh
+delimiters. If there is no word above the cutpoint, the first part of
+Lemma~\ref{lem:race} applied three times gives $\err_{P'}(t)\ge1/2$
+for all $t$. By \eqref{eq:down}, taking
+$t=\lfloor N/(4|S'|)\rfloor$ gives
+$T_{\Ga(P')}(N)=\Omega_{P'}(N)$, allowing infinite values.
+
+If there is such a word, $\Race(P)$ has inverse-power rejection,
+and $\Race^2(P)$ has stretched-exponentially small rejection by the
+other two parts of Lemma~\ref{lem:race}. In particular
+$\err_{\Race^2(P)}(t)=O_P((t+1)^{-1})$. A last application with
+$\alpha=1$ gives, for every large $k$, a word in $P'$ of length
+$O_P(k^3)$ with error at most $e^{-ck}$. Choose
+$k=\lceil c^{-1}\log(2N)\rceil$ and increase it by a fixed constant
+if necessary. Equation~\eqref{eq:up} gives
+$T_{\Ga(P')}(N)=O_P((1+\log N)^3)$ at every size.
+
+Finally add an irrevocable initial choice of this game or a linear-time
+game. For completeness, its ready state $p$ splits to $x,y$.
+One reply takes $x$ to $p$ and $y$ to $f$. Another takes $x$ to $f$
+and $y$ to $\bbad$. When $y$ is empty Controller uses the second reply;
+otherwise the first reply removes at least one token. Agents can send
+exactly one to $y$ per round. Thus this branch has exact time $2N$.
+Use two deterministic entry letters at a fresh start, disjoint internal
+alphabets, a common absorbing target and failure sink, and send every
+unspecified move to failure. The resulting value is
+$1+\min(T_{\Ga(P')}(N),2N)$. All populations are winnable, the
+no instance is $\Theta_P(N)$, and the yes instance retains the
+cubic-logarithmic bound. The transformation is effective and uses at
+most binary nondeterminism.
+
+To fix the alphabet to two letters, encode each old letter by a distinct
+binary word of a common length $L\ge1$. At each unfinished state store
+the proper code prefix deterministically. At its last bit execute exactly
+the old nondeterministic transition; unused codes send unfinished tokens
+to permanent failure. Keep both sinks absorbing. A legal play hits the
+target at a block boundary, and before the final bit there is no
+adversarial move or new information. Every old move thus takes exactly
+$L$ moves and the optimal time is multiplied by $L$. An invalid block
+cannot improve it. A decision procedure even on the resulting binary
+promise would decide strict cutpoint nonemptiness.
+\end{proof}
+
+Even recognition of the slow side by a procedure halting just on that
+side of the promise is impossible. Strict cutpoint nonemptiness can be
+semidecided by enumerating words and evaluating rational probabilities;
+such a recognition procedure would also semidecide its complement.
+For orientation, the unrestricted language $\PL$ is in
+$\Sigma^0_2$, since the finite-$N$ time comparison is decidable and the
+definition can use integer constants and the integer bit length of $N$.
+No exact arithmetical-hierarchy classification is required here.
+
+\section{An explicit intermediate rate}\label{sec:intermediate}
+Fix $d\ge1$. Let $D_d$ have states $0,1,\ldots,d+1$ plus accepting
+$+$ and rejecting $-$, both absorbing. The start is $0$. On $a$ from
+$i$ stay at $i$ or increment to $\min(i+1,d+1)$ with equal probability.
+On $z$ from a counter state go to $+$ if $i=d$, to $-$ if $i=0$,
+and to $0$ otherwise. Only $+$ is accepting.
+
+\begin{lemma}\label{lem:logslow}
+There are positive constants $c_d,C_d$ such that for all $t\ge1$
+\[
+    c_d(\log(t+2))^{-d}\ \le\ \err_{D_d}(t)
+                         \ \le\ C_d(\log(t+2))^{-d}.
+\]
+\end{lemma}
+\begin{proof}
+At a completed block $a^k z$, conditional on still being unresolved
+at its start, the success and loss probabilities are respectively
+$s_k=\binom{k}{d}2^{-k}$ and $\ell_k=2^{-k}$, with
+$\binom{k}{d}=0$ for $k<d$. A trailing string of $a$'s creates
+no acceptance. Thus this block calculation covers every input word.
+
+For the upper bound repeat the same block $2^k$ times. Put
+$B_k=\binom{k}{d}$. The rejection probability is at most
+\[
+              (1+B_k)^{-1}+\exp(-(1+B_k))=O_d(k^{-d})
+\]
+for large $k$, using the same two-outcome absorption calculation as in
+\eqref{eq:repeat}. Its length is $(k+1)2^k$. Taking, for example,
+$k=\lfloor\tfrac12\log_2 t\rfloor$ fits the horizon for all large $t$.
+
+For the lower bound consider any word of length at most $t$. For a
+constant $k_0(d)$, $s_k\le2^{-k/2}$ when $k\ge k_0(d)$.
+Put $K=k_0(d)+\lceil4\log_2(t+2)\rceil$. The total probability of
+being accepted in blocks with $k>K$ is at most
+$t2^{-K/2}\le1/4$, since entering unresolved has probability at most
+one. If total acceptance is at least $1/2$, at least $1/4$ is
+accepted in other blocks. In each such block
+$s_k\le (K+1)^d\ell_k$. Summing with each block's actual entrance
+probability gives permanent rejection at least $1/(4(K+1)^d)$.
+If acceptance is less than $1/2$, rejection is already at least $1/2$.
+Adjusting constants for bounded $t$ proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:outer}
+For $P_d=\Race(D_d)$,
+\[
+        \err_{P_d}(t)=
+        \exp\!\left[-\Theta_d\!\left((\log(t+2))^{d+1}\right)\right]
+        \qquad(t\longrightarrow\infty).
+\]
+\end{proposition}
+\begin{proof}
+Use as a payload the repeated-block word from the preceding proof,
+with length $(k+1)2^k$ and acceptance at least $1-C_d k^{-d}$.
+Take $m=k^{d+1}$ copies per trial. For sufficiently large $k$ the good
+probability satisfies
+\[
+       g\ge\tfrac12(1-C_d k^{-d})^{k^{d+1}}
+                   \ge\tfrac12 e^{-2C_d k},
+       \qquad b=2^{-k^{d+1}-1}.
+\]
+Use $H=\lceil e^{(2C_d+2)k}\rceil$ identical trials. The ratio term
+of \eqref{eq:repeat} is at most $e^{2C_d k}2^{-k^{d+1}}$, and
+the unresolved term is at most $\exp(-e^{2k}/2)$. The resulting
+error is at most $\exp(-a_d k^{d+1})$ for some $a_d>0$ and large $k$.
+The full word has length
+$H(2+m(1+(k+1)2^k))\le\exp(B_d k)$ for some $B_d$.
+Choosing $k=\lfloor(\log t)/B_d\rfloor$ gives the required
+upper bound for all sufficiently large $t$.
+
+For the opposite inequality fix any complete word of length at most $t$.
+Set $L=\log(t+2)$. By Lemma~\ref{lem:logslow}, every payload in it
+has acceptance at most $1-c_d/L^d$ (decrease $c_d$ if necessary).
+For a trial with $m$ payloads,
+$g\le \tfrac12\exp(-c_d m/L^d)$. If
+$m>M=\lceil 3 L^{d+1}/c_d\rceil$, the trial contributes at most
+$(t+2)^{-3}$ to total success. There are at most $t$ trials.
+If the whole word has acceptance at least $1/2$, at least $1/4$ of
+the mass is therefore accepted in trials with $m\le M$. For each one,
+$b\ge 2^{-M}g$, and the actual entrance factor is the same for both
+outcomes. Hence total permanent rejection is at least $2^{-M}/4$.
+Words of lower acceptance and malformed words also satisfy the asserted
+lower bound. This argument covers nonidentical trials, lengths and
+payloads, without assuming that an optimal word has a periodic form.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+Take $d=j-1$ and $A_j=\Ga(P_d)$ without a fallback. By
+Proposition~\ref{prop:outer}, for positive $a,b$ and large $t$,
+\[
+  e^{-b(\log(t+2))^j}\le \err_{P_d}(t)\le e^{-a(\log(t+2))^j}.
+\]
+For the upper time take $t=\lceil\exp(K(\log N)^{1/j})\rceil$ with
+$aK^j>2$. Then $N\err_{P_d}(t)<1$ for large $N$. Since the error
+tends to zero, each smaller $N$ is also winnable. For the lower time take
+$t=\lfloor\exp(k(\log N)^{1/j})\rfloor$ with $b(2k)^j<1/2$.
+For large $N$ this gives $N\err_{P_d}(t)\ge N^{1/2}$, whereas
+$|S|t=o(N^{1/2})$. Both conclusions now follow from
+Lemma~\ref{lem:transfer}, absorbing rounding and the factor two into
+the constants in the exponents.
+\end{proof}
+
+\section{The first counterexample without asymptotic parameters}
+Here is the entire auxiliary PFA for $j=2$. Its start is 0 and its
+sole accepting state is 8. A single entry denotes a deterministic row;
+a pair denotes the uniform distribution on its two entries. Columns
+$B,C,E$ are the outer delimiters. Applying the ordered-pair construction
+to this table gives 15 ready states, 21 intermediate states and the two
+sinks. The complete eight-letter, 38-state NFA is supplied as
+\texttt{counterexample.json}.
+\[
+\begin{array}{r|ccccc}
+ q & a & z & B & C & E\\ \midrule
+ 0 & 1 & 1 & (2,3) & 1 & 1\\
+ 1 & 1 & 1 & 1 & 1 & 1\\
+ 2 & (4,5) & 6 & 1 & 7 & 8\\
+ 3 & 9 & 9 & 1 & (3,7) & 1\\
+ 4 & (4,5) & 6 & 1 & 7 & 1\\
+ 5 & (5,10) & 11 & 1 & 7 & 1\\
+ 6 & 6 & 6 & 1 & 7 & 1\\
+ 7 & 12 & 12 & 1 & 7 & 0\\
+ 8 & 1 & 1 & 13 & 1 & 1\\
+ 9 & 9 & 9 & 1 & (3,7) & 1\\
+ 10 & 10 & 4 & 1 & 7 & 1\\
+ 11 & 11 & 11 & 1 & 2 & 1\\
+ 12 & 12 & 12 & 1 & 7 & 1\\
+ 13 & 14 & 14 & 1 & 13 & 8\\
+ 14 & 14 & 14 & 1 & 13 & 1
+\end{array}
+\]
+
+As a numerical-constant audit, write $\delta=\err_{\Race(D_1)}$.
+The following dyadic bounds give a direct specialization of both
+asymptotic estimates:
+\[
+   \delta(2^h)\ge 2^{-64h^2-2}\quad (h\ge4), \qquad
+   \delta(2^{12k})\le 2^{-k^2/3}\quad (k\ge12).
+\]
+For the lower bound, on any inner word of length at most $2^h$ blocks
+with more than $4h$ tosses contribute at most
+$2^h(4h+1)2^{-(4h+1)}\le1/4$ to acceptance. Shorter blocks have loss
+at least their success divided by $4h$. Thus inner rejection is at least
+$1/(16h)$. An outer trial with more than $64h^2$ tests succeeds with
+probability at most $e^{-4h}/2\le 2^{-4h}$. There are at most $2^h$
+trials. If the full acceptance is at least $1/2$, at least $1/4$ of
+the mass succeeds in the other trials, whose loss/success ratio is at
+least $2^{-64h^2}$. For the upper bound, repeat $a^kz$ exactly $2^k$
+times in each payload. Its rejection is at most $2/k$. With $k^2$
+payloads a trial has $g\ge e^{-4k}/2\ge 2^{-6k-1}$ and
+$b=2^{-k^2-1}$. Use $2^{8k}$ trials, of total length at most $2^{12k}$.
+The total rejection is at most
+$2^{-k^2+6k}+\exp(-2^{2k-1})\le 2^{-k^2/3}$ for $k\ge12$.
+
+\section*{Scope and reproducibility}
+The computational supplement contains the complete 38-state NFA,
+generators for both constructions and exact verification programs.
+Starting from the NFA transition table, a separate verifier recovers
+the 15-state probability matrices and compares them with an
+18-dimensional linear representation that tracks the two levels of
+trials. The joint reachable row space has dimension 15. The difference
+of the two acceptance functionals vanishes on a basis, so both
+representations give the same acceptance probability on every finite
+word. Direct solution of the population games gives
+\[
+\begin{array}{c|rrrrrrrr}
+N      &1&2&3&4&5&6&7&8\\
+\hline
+T_A(N) &5&15&21&37&43&59&65&87
+\end{array}
+\]
+For the first five values a labelled-token attractor and a backwards
+search on ready populations also agree. The bounds for unbounded $N$
+follow from Lemma~\ref{lem:transfer} and Proposition~\ref{prop:outer}.
+
+\section*{Author contribution and AI assistance}
+Yifan Zhu selected Mascle's problem and proposed representing a fair
+row with successors $u,v$ by the two orders $[u,v]$ and $[v,u]$,
+followed by a public choice of coordinate. Zhu's observation was that
+the two replies to any one split have a fixed average when weighted by
+the rejection probabilities of the remaining suffix. Choosing the
+smaller value gives the sure-win implication of Lemma~\ref{lem:transfer}.
+The time lower bound uses balanced integer splits. Zhu directed a
+separate verification of both main conclusions.
+
+OpenAI Codex assisted with the mathematical development of the transfer
+bounds, the amplification estimates and the intermediate-rate examples.
+It drafted the English manuscript, implemented the finite-game and
+probability calculations, and rederived the bounds during verification.
+
+\begin{thebibliography}{9}
+\bibitem{Mascle} C. Mascle. Speed of victory in adversarial population
+games. Automata Exchange 24.16, 1 July 2024.
+\href{https://github.com/michaelcadilhac/automata-exchange/blob/ffb9a16b747a0ecd6d8bc9e4aa8ec180a004f83f/24.16-speed-of-victory-in-adversarial-population-games.org}{Archived problem statement}.
+\bibitem{BDGGG} N. Bertrand, M. Dewaskar, B. Genest, H. Gimbert and
+A. A. Godbole. Controlling a population. \emph{Logical Methods in
+Computer Science}, 15(3), 2019.
+\href{https://lmcs.episciences.org/5647}{Journal version, pp.~6:1--6:30}.
+\bibitem{GO} H. Gimbert and Y. Oualhadj. Probabilistic automata on
+finite words: decidable and undecidable problems. \emph{ICALP 2010},
+Lecture Notes in Computer Science 6199,
+\href{https://doi.org/10.1007/978-3-642-14162-1_44}{pp.~527--538}.
+\bibitem{Fij} N. Fijalkow. Profinite techniques for probabilistic
+automata and the Markov monoid algorithm.
+\href{https://arxiv.org/abs/1501.02997}{Full text, especially Theorem 7
+and its proof}. Conference version, \emph{Characterisation of an
+Algebraic Algorithm for Probabilistic Automata}, STACS 2016,
+\href{https://doi.org/10.4230/LIPIcs.STACS.2016.34}{LIPIcs 47, pp.~34:1--34:13}.
+\end{thebibliography}
+\end{document}

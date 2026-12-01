@@ -1,0 +1,74 @@
+{
+  "counterexample_states": 38,
+  "counterexample_letters": 8,
+  "counterexample_exact_victory_times_N_1_to_5": [
+    5,
+    15,
+    21,
+    37,
+    43
+  ],
+  "concrete_example_two_independent_minimax_solves": 5,
+  "printed_auxiliary_state_letter_entries_cross_checked": 75,
+  "binary_game_exact_time_tripling_checks": 3,
+  "optimal_example_PFA_acceptance_up_to_length": {
+    "2": "1/2",
+    "8": "1/2",
+    "16": "35/64",
+    "24": "9203/16384",
+    "32": "9435/16384",
+    "48": "157385/262144"
+  },
+  "binomial_block_checks_on_all_binary_words_through_length_9": 3069,
+  "amplifier_table_vs_independent_parser_all_words_through_length_5": 11718,
+  "unequal_complete_trial_pairs": 2883,
+  "simple_two_state_two_letter_PFAs_including_all_accepting_sets": 324,
+  "exact_population_game_solves_for_transfer": 2268,
+  "population_and_horizon_comparisons": 11340,
+  "nonvacuous_upper_implications": 7192,
+  "nonvacuous_lower_implications": 2025,
+  "balanced_splits_resolutions_and_prefix_checks": 22568,
+  "nested_amplifier_and_equality_checks": 280,
+  "finite_sample_acceptance_at_three_layers": {
+    "1": [
+      "7/32",
+      "185759/4194304",
+      "2275220991068571620572799/1237940039285380274899124224"
+    ],
+    "2": [
+      "459/1024",
+      "784044917199/4398046511104",
+      "44211630765696613641370382113752022825507954135359/1496577676626844588240573268701473812127674924007424"
+    ]
+  },
+  "eight_trial_witnesses_each_pair_is_length_and_floor_1000p": {
+    "1": [
+      [
+        64,
+        449
+      ],
+      [
+        1056,
+        389
+      ],
+      [
+        16928,
+        315
+      ]
+    ],
+    "2": [
+      [
+        64,
+        681
+      ],
+      [
+        1056,
+        631
+      ],
+      [
+        16928,
+        587
+      ]
+    ]
+  }
+}
