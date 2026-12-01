@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[hmargin=1in,vmargin=0.82in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Undecidability and intermediate victory times in adversarial population games},
   pdfauthor={Yifan Zhu},
@@ -18,7 +19,7 @@
 \newcommand{\N}{\mathbb N}
 \newcommand{\bbad}{\perp}
 \title{Undecidability and intermediate victory times\\in adversarial population games}
-\author{Yifan Zhu}
+\author{Yifan Zhu\\[2pt]\small\href{mailto:mulaihongliqi0907@gmail.com}{\nolinkurl{mulaihongliqi0907@gmail.com}}}
 \date{Working paper, 1 December 2026}
 \begin{document}
 \maketitle
@@ -30,7 +31,7 @@ victory is undecidable even under the joint promises that every finite
 population is winnable and that the time is either
 $O_A((1+\log N)^3)$ or $\Theta_A(N)$. A binary alphabet suffices.
 For every integer $j\ge2$ we
-construct a fixed, total NFA with an absorbing target and time
+construct a fixed, total binary-alphabet NFA with an absorbing target and time
 $\exp(\Theta_j((\log N)^{1/j}))$. The deterministic game construction
 gives each token a choice between a successor pair and its reversal.
 After any adversarial split, the two possible public replies average to
@@ -44,7 +45,7 @@ yields both results.
 \section{Statements and model}\label{sec:problem}
 Let $A=(Q,\Sigma,\Delta,s,f)$ be a finite NFA with nonempty transition
 sets, one initial state and one target state. All $N\ge1$ tokens start
-at $s$. In each round Controller observes the counts and chooses one
+at $s$. In each round Controller observes the full state-count vector and chooses one
 letter. Agents chooses one legal successor for each individual token.
 The first configuration concentrated at $f$ ends the game. Let $T_A(N)$
 be the minimum, over Controller strategies, of the worst hitting time.
@@ -54,8 +55,12 @@ An infinite value means that the target cannot be forced. Define
   \exists C>0\ \exists k\in\N\ \forall N\ge1:
                   \quad T_A(N)\le C(1+\log N)^k.
 \]
-Controller may use $N$ and all successive count vectors. We use natural
-logarithms except when a base is indicated.
+Controller may use the count history and $N$. In the fully observed
+game of Bertrand et al.\ \cite[\S\S~2.1--2.2]{BDGGG}, token permutations
+preserve each finite-horizon winning region, so counts suffice for
+optimal time. Mascle's objective imposes no restriction on transitions
+out of $f$ \cite{Mascle}. Both results hold even with an absorbing
+target. Logarithms are natural unless a base is indicated.
 
 \begin{theorem}\label{th:und}
 It is undecidable whether $A\in\PL$. This holds even when $f$ is
@@ -67,7 +72,7 @@ be fixed to two letters.
 
 \begin{theorem}\label{th:gap}
 For every integer $j\ge2$ there is an explicitly constructible fixed
-total NFA $A_j$, with an absorbing target and at most two successors per
+total NFA $A_j$ over the binary alphabet $\{0,1\}$, with an absorbing target and at most two successors per
 state and letter, and constants $0<c_j<C_j$ such that for every
 sufficiently large $N$,
 \[
@@ -288,14 +293,13 @@ $t^{1/(2+1/\alpha)}$ gives the last statement.
 \end{proof}
 
 \section{Undecidability under a cubic-logarithmic versus linear promise}
-We use the classical undecidability of strict cutpoint nonemptiness for
-simple PFAs on finite words: given $P$, it is undecidable whether
-$p_P(w)>1/2$ for some finite word $w$ \cite{GO,Fij}. The initial state
-is a single state. The strict inequality and the unrestricted word
-length are both part of this source problem. The one-level amplification
-idea has precedents in value-one and two-tier value-one reductions
-\cite{GO,Fij}; the rate estimates in Lemma~\ref{lem:race} and their
-composition are needed here.
+Strict cutpoint nonemptiness is undecidable for probabilistic automata
+on finite words \cite{GO,NH,Paz}. We use the single-initial-state,
+simple-row version with the strict test $p_P(w)>1/2$ for some finite
+word $w$, as in the proof of Theorem~7 in the full version
+of \cite{Fij}. The one-level amplification has precedents in value-one
+and two-tier value-one reductions \cite{GO,Fij}. Here we also need the
+rate estimates in Lemma~\ref{lem:race} and their composition.
 
 One can also check the simple-row restriction directly starting from
 the rational-row version of strict cutpoint nonemptiness. Clear the
@@ -310,6 +314,26 @@ on a valid encoding of $w$ the acceptance is
 $1/2+(D/2^\ell)^{|w|}(p_P(w)-1/2)$, which preserves the strict test.
 Each finite choice tree and the syntax check have an effective simple
 implementation.
+
+\begin{lemma}[Fixed-length binary encoding]\label{lem:binary}
+Let $A$ be a total NFA over $\Sigma$ with an absorbing target.
+For any integer $L\ge1$ with $2^L\ge|\Sigma|$, an effective encoding gives
+a total NFA $\widehat A$ over $\{0,1\}$ with an absorbing target and the same
+branching bound, satisfying $T_{\widehat A}(N)=L\,T_A(N)$ for all
+$N\ge1$, with $L\cdot\infty=\infty$.
+\end{lemma}
+\begin{proof}
+Assign distinct $L$-bit codes to the letters. Keep the target and a
+losing sink absorbing, adding the latter if needed. Other states
+store the prefix deterministically. The last bit executes the old
+transition and clears the prefix, or sends the token to the sink for
+an unused code. Each old strategy thus runs block by block. Conversely,
+the counts inside a block are determined by its starting counts and
+the chosen bits. A winning bit strategy therefore selects a whole
+valid code at each boundary before victory. Decoding gives an old
+strategy with exactly the same plays at block boundaries. First
+victory can occur only at these boundaries, including time zero.
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:und}]
 Build $P'=\Race^3(P)$ by three successive applications with fresh
@@ -343,16 +367,9 @@ no instance is $\Theta_P(N)$, and the yes instance retains the
 cubic-logarithmic bound. The transformation is effective and uses at
 most binary nondeterminism.
 
-To fix the alphabet to two letters, encode each old letter by a distinct
-binary word of a common length $L\ge1$. At each unfinished state store
-the proper code prefix deterministically. At its last bit execute exactly
-the old nondeterministic transition; unused codes send unfinished tokens
-to permanent failure. Keep both sinks absorbing. A legal play hits the
-target at a block boundary, and before the final bit there is no
-adversarial move or new information. Every old move thus takes exactly
-$L$ moves and the optimal time is multiplied by $L$. An invalid block
-cannot improve it. A decision procedure even on the resulting binary
-promise would decide strict cutpoint nonemptiness.
+Lemma~\ref{lem:binary} fixes the alphabet to $\{0,1\}$ and multiplies
+time by a constant independent of $N$. A decision procedure on this
+binary promise would decide strict cutpoint nonemptiness.
 \end{proof}
 
 Even recognition of the slow side by a procedure halting just on that
@@ -426,7 +443,7 @@ probability satisfies
        \qquad b=2^{-k^{d+1}-1}.
 \]
 Use $H=\lceil e^{(2C_d+2)k}\rceil$ identical trials. The ratio term
-of \eqref{eq:repeat} is at most $e^{2C_d k}2^{-k^{d+1}}$, and
+of \eqref{eq:repeat} is at most $e^{2C_d k}\,2^{-k^{d+1}}$, and
 the unresolved term is at most $\exp(-e^{2k}/2)$. The resulting
 error is at most $\exp(-a_d k^{d+1})$ for some $a_d>0$ and large $k$.
 The full word has length
@@ -451,7 +468,7 @@ payloads, without assuming that an optimal word has a periodic form.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:gap}]
-Take $d=j-1$ and $A_j=\Ga(P_d)$ without a fallback. By
+Take $d=j-1$ and first form $G_j=\Ga(P_d)$ without a fallback. By
 Proposition~\ref{prop:outer}, for positive $a,b$ and large $t$,
 \[
   e^{-b(\log(t+2))^j}\le \err_{P_d}(t)\le e^{-a(\log(t+2))^j}.
@@ -461,9 +478,12 @@ $aK^j>2$. Then $N\err_{P_d}(t)<1$ for large $N$. Since the error
 tends to zero, each smaller $N$ is also winnable. For the lower time take
 $t=\lfloor\exp(k(\log N)^{1/j})\rfloor$ with $b(2k)^j<1/2$.
 For large $N$ this gives $N\err_{P_d}(t)\ge N^{1/2}$, whereas
-$|S|t=o(N^{1/2})$. Both conclusions now follow from
-Lemma~\ref{lem:transfer}, absorbing rounding and the factor two into
-the constants in the exponents.
+$|S|t=o(N^{1/2})$. Lemma~\ref{lem:transfer} gives the asserted bounds
+for $G_j$, absorbing rounding and the factor two into the exponent
+constants. Each $G_j$ has eight letters, so Lemma~\ref{lem:binary} with
+$L=3$ gives a binary $A_j$ with $T_{A_j}(N)=3T_{G_j}(N)$. The additive
+$\log 3$ in the logarithm of the time is absorbed into $c_j,C_j$ for
+all sufficiently large $N$.
 \end{proof}
 
 \section{The first counterexample without asymptotic parameters}
@@ -472,8 +492,9 @@ sole accepting state is 8. A single entry denotes a deterministic row;
 a pair denotes the uniform distribution on its two entries. Columns
 $B,C,E$ are the outer delimiters. Applying the ordered-pair construction
 to this table gives 15 ready states, 21 intermediate states and the two
-sinks. The complete eight-letter, 38-state NFA is supplied as
-\texttt{counterexample.json}.
+sinks. The complete eight-letter, 38-state NFA $G_2$ is supplied as
+\texttt{counterexample.json}. Its three-bit encoding in
+Lemma~\ref{lem:binary} is the binary witness $A_2$.
 \[
 \begin{array}{r|ccccc}
  q & a & z & B & C & E\\ \midrule
@@ -518,8 +539,14 @@ The total rejection is at most
 $2^{-k^2+6k}+\exp(-2^{2k-1})\le 2^{-k^2/3}$ for $k\ge12$.
 
 \section*{Scope and reproducibility}
-The computational supplement contains the complete 38-state NFA,
-generators for both constructions and exact verification programs.
+The complete NFA, generators and verification scripts are archived at\par
+{\small\raggedright\noindent
+\url{https://github.com/guofudamo2007-lab/adversarial-population-victory-times}\\
+Commit \href{https://github.com/guofudamo2007-lab/adversarial-population-victory-times/tree/5e5612e98ecd551ccfef49dc7f9a0815c4ec516a}{\texttt{5e5612e98ecd551ccfef49dc7f9a0815c4ec516a}}.\par}
+\noindent Run both checks from \texttt{supplement/} with Python 3.10 or later.
+\begin{verbatim}
+python -B verify.py && python -B verify_example.py --max-n 8
+\end{verbatim}
 Starting from the NFA transition table, a separate verifier recovers
 the 15-state probability matrices and compares them with an
 18-dimensional linear representation that tracks the two levels of
@@ -531,7 +558,7 @@ word. Direct solution of the population games gives
 \begin{array}{c|rrrrrrrr}
 N      &1&2&3&4&5&6&7&8\\
 \hline
-T_A(N) &5&15&21&37&43&59&65&87
+T_{G_2}(N) &5&15&21&37&43&59&65&87
 \end{array}
 \]
 For the first five values a labelled-token attractor and a backwards
@@ -552,11 +579,14 @@ OpenAI Codex assisted with the mathematical development of the transfer
 bounds, the amplification estimates and the intermediate-rate examples.
 It drafted the English manuscript, implemented the finite-game and
 probability calculations, and rederived the bounds during verification.
+The author takes full responsibility for the proofs, computations, and text.
 
+\begingroup\small\raggedright
 \begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
 \bibitem{Mascle} C. Mascle. Speed of victory in adversarial population
 games. Automata Exchange 24.16, 1 July 2024.
-\href{https://github.com/michaelcadilhac/automata-exchange/blob/ffb9a16b747a0ecd6d8bc9e4aa8ec180a004f83f/24.16-speed-of-victory-in-adversarial-population-games.org}{Archived problem statement}.
+\url{https://automata.exchange/24.16-speed-of-victory-in-adversarial-population-games/}.
 \bibitem{BDGGG} N. Bertrand, M. Dewaskar, B. Genest, H. Gimbert and
 A. A. Godbole. Controlling a population. \emph{Logical Methods in
 Computer Science}, 15(3), 2019.
@@ -565,11 +595,21 @@ Computer Science}, 15(3), 2019.
 finite words: decidable and undecidable problems. \emph{ICALP 2010},
 Lecture Notes in Computer Science 6199,
 \href{https://doi.org/10.1007/978-3-642-14162-1_44}{pp.~527--538}.
-\bibitem{Fij} N. Fijalkow. Profinite techniques for probabilistic
-automata and the Markov monoid algorithm.
-\href{https://arxiv.org/abs/1501.02997}{Full text, especially Theorem 7
-and its proof}. Conference version, \emph{Characterisation of an
-Algebraic Algorithm for Probabilistic Automata}, STACS 2016,
-\href{https://doi.org/10.4230/LIPIcs.STACS.2016.34}{LIPIcs 47, pp.~34:1--34:13}.
+\bibitem{Fij} N. Fijalkow.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2016.34}{Characterisation of
+an algebraic algorithm for probabilistic automata}. In \emph{STACS 2016},
+LIPIcs 47, pp.~34:1--34:13, 2016. Extended version,
+\href{https://doi.org/10.1016/j.tcs.2017.04.006}{Profinite techniques
+for probabilistic automata and the Markov monoid algorithm}.
+\emph{Theoretical Computer Science} 680, pp.~1--14, 2017.
+\href{https://arxiv.org/abs/1501.02997v4}{arXiv:1501.02997v4}.
+\bibitem{NH} M. Nasu and N. Honda.
+\href{https://doi.org/10.1016/S0019-9958(69)90449-5}{Mappings induced
+by PGSM-mappings and some recursively unsolvable problems of finite
+probabilistic automata}. \emph{Information and Control} 15(3),
+pp.~250--273, 1969.
+\bibitem{Paz} A. Paz. \emph{Introduction to Probabilistic Automata}.
+Academic Press, 1971.
 \end{thebibliography}
+\endgroup
 \end{document}
