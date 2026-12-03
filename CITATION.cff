@@ -4,8 +4,8 @@ title: "Undecidability and intermediate victory times in adversarial population 
 authors:
   - family-names: "Zhu"
     given-names: "Yifan"
-version: "1.1.0"
-date-released: 2026-12-02
+version: "1.2.0"
+date-released: 2026-12-03
 repository-code: "https://github.com/guofudamo2007-lab/adversarial-population-victory-times"
 type: software
 preferred-citation:

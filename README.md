@@ -13,6 +13,14 @@ In each round, a controller broadcasts a letter and an adversary routes each of 
 
 The proof represents a fair transition to $u,v$ by the ordered pairs $[u,v]$ and $[v,u]$. However the adversary splits the tokens, the two public coordinate choices produce count vectors whose average is the prescribed probabilistic update. The controller weights the resulting states by their rejection probabilities on the remaining word, then chooses the reply with the smaller weighted value. Section 2 gives the upper bound and a complementary lower bound using balanced integer splits.
 
+## Academic companion (release v1.2.0, 3 December 2026)
+
+The bilingual brief gives the exact victory time of the unamplified, 15-state game for every population size. The companion derivation prepared by Codex gives matching strategies and the leading term $2N\log_2 N+O(N)$. The 38-state example in the paper also includes the Race construction.
+
+[Bilingual brief](companion/research-brief.pdf) · [Proofs](companion/horizon-note.md) · [Reading guide](companion/reading-guide.md) · [15-state table](companion/inner-d1-game.json) · [English LaTeX proposition](companion/inner-d1-lemma.tex)
+
+Run `python -B companion/check-companion.py` to reproduce the finite calculations for the companion.
+
 ## Reproduce the finite calculations
 
 From the repository root, run both commands with Python 3.10 or later and its standard library. The checks use Python assertions.

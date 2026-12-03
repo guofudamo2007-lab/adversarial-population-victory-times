@@ -1,0 +1,58 @@
+% LaTeX fragment for a document with amsmath, amssymb, amsthm and a
+% proposition environment. Derived in the December 2 companion to
+% Yifan Zhu's preprint (v1.1.0, DOI 10.5281/zenodo.24725963).
+\begin{proposition}[Exact time for the unamplified inner counter]
+\label{prop:companion-unamplified-inner-counter}
+Let \(D_1\) have counter states \(0,1,2\), where \(2\) represents
+overflow, and absorbing outcomes \(+,-\). Its initial state is \(0\)
+and its only accepting state is \(+\). On \(a\), a counter stays or
+increments with equal probability, capped at \(2\). On \(z\), the
+three counter states \(0,1,2\) go respectively to \(-,+,0\).
+Use the mirror construction \(G(D_1)\) with its two broadcasts per
+simulated letter and a final test. For every \(N\ge1\),
+\[
+ T_{G(D_1)}(N)
+   =2\sum_{n=1}^N\bigl(\lfloor\log_2 n\rfloor+2\bigr)+1
+   =2N\log_2 N+O(N).
+\]
+The unencoded game has fifteen states and five broadcast letters.
+\end{proposition}
+
+\begin{proof}
+A block starts at the initial configuration or just after a simulated
+\(z\), with \(n\ge1\) unfinished tokens at \(0\). Simulate \(a\)
+repeatedly. After each split select the public coordinate leaving
+fewer tokens at \(0\). Only the old zero tokens can now enter \(0\),
+so a count of \(r\) falls to at most \(\lfloor r/2\rfloor\).
+Stop as soon as \(0\)
+is empty. This takes at most \(\lfloor\log_2 n\rfloor+1\) tosses.
+At this first emptying at least one token has just moved from \(0\)
+to \(1\). A simulated \(z\) thus accepts at least one token, rejects
+none, and returns all unfinished tokens to \(0\).
+Each block-start population \(n\) can occur at most once.
+Summing these costs and adding the final test gives the upper bound.
+
+For the converse, while there are \(r\ge2\) tokens at \(0\), the
+adversary splits them as evenly as possible between the two orders.
+Either reply leaves at least \(\lfloor r/2\rfloor\) at \(0\).
+When exactly one zero token remains, give it the order \([1,0]\)
+and give every token currently at \(1\) the order \([2,1]\).
+The first coordinate clears \(0\) and leaves exactly one token at
+\(1\). The second coordinate keeps the last zero token at \(0\),
+so the adversary can use the same rule on the next toss. A \(z\)
+issued while \(0\) is occupied creates permanent failure. Once \(0\)
+is empty, extra tosses cannot increase the number at \(1\).
+Hence a safe \(z\) accepts at most one new token. Moreover, the
+number at \(0\) after \(i\) tosses in the block is at least
+\(\lfloor n/2^i\rfloor\), including the step on which it vanishes.
+A winning play must therefore pay for at least
+\(\lfloor\log_2 n\rfloor+1\) tosses and one \(z\) at each unfinished
+population \(n=N,N-1,\ldots,1\). This matches the upper bound.
+
+The eight ordered-pair states are the two orientations of \((0,1)\)
+and \((1,2)\) and the four diagonal pairs for \(0,2,+,-\).
+Adding the five ready states and the two game sinks gives fifteen.
+Finally, for \(m=\lfloor\log_2 N\rfloor\),
+\(\sum_{n=1}^N\lfloor\log_2 n\rfloor=m(N+1)-2^{m+1}+2\),
+which yields the asymptotic formula.
+\end{proof}
